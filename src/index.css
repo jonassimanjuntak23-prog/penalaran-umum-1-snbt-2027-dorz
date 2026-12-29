@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-electric: #2563eb;
+  --color-toska: #0d9488;
+  --color-violet-core: #6d28d9;
+  --color-gold-accent: #d97706;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Smooth animated conic-gradient border beam for question boxes */
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes beam-rotate {
+  0% {
+    --beam-angle: 0deg;
+  }
+  100% {
+    --beam-angle: 360deg;
+  }
+}
+
+@keyframes wave-shimmer {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(110%);
+  }
+}
+
+@keyframes orbit-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-reverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes soft-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.beam-question-box {
+  position: relative;
+  border-radius: 1.25rem;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    #2563eb 0deg,
+    #06b6d4 75deg,
+    #0d9488 125deg,
+    #7c3aed 205deg,
+    #d97706 275deg,
+    #2563eb 360deg
+  );
+  animation: beam-rotate 9s linear infinite;
+  box-shadow:
+    0 12px 32px -18px rgba(37, 99, 235, 0.28),
+    0 4px 16px -8px rgba(109, 40, 217, 0.14);
+}
+
+.beam-question-box-alt {
+  background: conic-gradient(
+    from var(--beam-angle),
+    #0d9488 0deg,
+    #2563eb 85deg,
+    #6d28d9 165deg,
+    #f59e0b 255deg,
+    #06b6d4 320deg,
+    #0d9488 360deg
+  );
+  animation: beam-rotate 11s linear infinite;
+}
+
+.beam-question-box-inner {
+  position: relative;
+  border-radius: calc(1.25rem - 2px);
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.beam-wave-strip {
+  position: relative;
+  height: 3px;
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.14), rgba(13, 148, 136, 0.18), rgba(109, 40, 217, 0.16), rgba(217, 119, 6, 0.16));
+}
+
+.beam-wave-strip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(37, 99, 235, 0.85) 28%,
+    rgba(6, 182, 212, 0.9) 50%,
+    rgba(124, 58, 237, 0.85) 72%,
+    rgba(245, 158, 11, 0.85) 90%,
+    transparent 100%
+  );
+  animation: wave-shimmer 4.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.stimulus-frame {
+  position: relative;
+  border-radius: 1.25rem;
+  padding: 1.5px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.48), rgba(13, 148, 136, 0.45), rgba(109, 40, 217, 0.35), rgba(217, 119, 6, 0.4));
+}
+
+.stimulus-frame-inner {
+  border-radius: calc(1.25rem - 1.5px);
+  background: #ffffff;
+}
+
+.cover-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(37, 99, 235, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 148, 136, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.cover-orbit-cw {
+  transform-origin: center;
+  animation: orbit-slow 56s linear infinite;
+}
+
+.cover-orbit-ccw {
+  transform-origin: center;
+  animation: orbit-reverse 42s linear infinite;
+}
+
+.cover-float {
+  animation: soft-float 6s ease-in-out infinite;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Respect user's reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .beam-question-box,
+  .beam-question-box-alt,
+  .beam-wave-strip::after,
+  .cover-orbit-cw,
+  .cover-orbit-ccw,
+  .cover-float {
+    animation: none !important;
+  }
+
+  .beam-wave-strip::after {
+    transform: translateX(0%);
+    opacity: 0.45;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

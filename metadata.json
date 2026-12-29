@@ -1,0 +1,6 @@
+{
+  "name": "PENALARAN UMUM GACOR MISTER JONAS 1",
+  "description": "Platform interaktif latihan dan try out persiapan SNBT 2027 Penalaran Umum oleh Mister Jonas lengkap dengan 30 soal verbatim PDF, stimulus asli, pembahasan 6 bagian, narator bilingual, timer try out, dan estimasi skor IRT 200-800.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
